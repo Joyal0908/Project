@@ -1,3 +1,18 @@
+  const navToggle = document.getElementById("navToggle");
+  const navbarLinks = document.getElementById("navbarLinks");
+
+  // Toggle open/close
+  navToggle.addEventListener("click", () => {
+    navbarLinks.classList.toggle("show");
+  });
+
+  // Close on scroll
+  window.addEventListener("scroll", () => {
+    if (navbarLinks.classList.contains("show")) {
+      navbarLinks.classList.remove("show");
+    }
+  });
+
 const swiper = new Swiper('.swiper', {
     loop: true,
     autoplay: {
@@ -17,6 +32,43 @@ const swiper = new Swiper('.swiper', {
         prevEl: '.swiper-button-prev',
     },
 });
+
+// Viddeo 
+document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('manufacturingVideo');
+            const playButton = document.getElementById('playButton');
+            
+            // Play/Pause functionality
+            playButton.addEventListener('click', function() {
+                if (video.paused) {
+                    video.play();
+                    playButton.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    video.pause();
+                    playButton.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+            
+            // Animation for process steps
+            const processSteps = document.querySelectorAll('.process-step');
+            
+            function checkScroll() {
+                processSteps.forEach(step => {
+                    const position = step.getBoundingClientRect();
+                    
+                    // If the element is visible in the viewport
+                    if(position.top < window.innerHeight - 100) {
+                        step.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Check on initial load
+            checkScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', checkScroll);
+        });
 
 // Testimonials Data
 const testimonials = [

@@ -1,6 +1,6 @@
 :root {
   --primary: #2c7be5;
-  --primary-light: rgba(44, 123, 229, 0.1);
+  --primary-lisht: rgba(44, 123, 229, 0.1);
   --secondary: #00d97e;
   --dark: #636262;
   --light: #f9fbfd;
@@ -98,6 +98,12 @@ body {
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.4s ease;
+}
+
+#gcpsForm p {
+  text-align: center;
+  margin: 20px;
+  color: var(--light-blue);
 }
 
 .section-card:hover::before {

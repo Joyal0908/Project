@@ -34,6 +34,7 @@ body {
 
 .nav-link {
   position: relative;
+  color: var(--secondary);
   padding: 8px 15px;
   margin: 0 5px;
 }
@@ -58,6 +59,45 @@ body {
 .nav-link:hover::after {
   width: 100%;
 }
+
+.navbar-toggler:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Sidebar nav animation (Left Side) */
+    .offcanvas-nav {
+      position: fixed;
+      top: 0;
+      left: -250px; /* hidden off-screen */
+      width: 250px;
+      height: 100%;
+      background: var(--secondary);
+      padding-top: 60px;
+      transition: left 0.4s ease-in-out;
+      z-index: 1050;
+    }
+
+    .offcanvas-nav.show {
+      left: 0; /* slide in */
+    }
+
+    .offcanvas-nav .nav-item {
+      list-style-type: none;
+    }
+
+    .offcanvas-nav a {
+      display: block;
+      padding: 12px 20px;
+      color: #fff !important;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .offcanvas-nav a:hover {
+      background: var(--primary);
+      border-radius: 10px;
+    }
 
 /* Back to top */
 .back-to-top {
@@ -138,6 +178,12 @@ body {
   border: none;
   border-bottom: 3px solid var(--secondary);
   background-color: var(--light);
+}
+
+#contactForm p {
+  text-align: center;
+  margin: 25px;
+  color: var(--secondary);
 }
 
 .btn-success-state {
@@ -240,6 +286,9 @@ footer .form-control {
 }
 
 @media (max-width: 576px) {
+  .nav-link:hover::after {
+    width: 0%;
+  }
   .form-select option{
     width: 250px;
     font-size: 0.5rem;
