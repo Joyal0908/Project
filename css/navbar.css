@@ -152,6 +152,10 @@ body {
   border: none;
 }
 
+.contact .msg {
+  text-align: center;
+}
+
 .custom-placeholder {
   color: var(--secondary) !important;
   font-size: 12px;
